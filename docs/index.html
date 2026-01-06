@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>notify Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/notify - V8 module</h1>
+      <p class="intro">Notify keeps shared updates simple by turning a list of links into a clean Discord message. It is designed for everyday handoffs: new files, fresh reports, or anything that deserves a quick, readable alert.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/notify - V8 module</h1>
+<p>Notify keeps shared updates simple by turning a list of links into a clean Discord message. It is designed for everyday handoffs: new files, fresh reports, or anything that deserves a quick, readable alert.</p>
+<p>Learn more at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<h3>Exports</h3>
+<ul>
+<li><code>sendLinks(opts)</code></li>
+</ul>
+<h3>Usage</h3>
+<pre class="code"><code>
+const notify = require(&#x27;notify@latest&#x27;);
+
+await notify.sendLinks({
+  header: &#x27;New files:&#x27;,
+  links: [
+    { title: &#x27;Report&#x27;, url: &#x27;https://example.com/report.pdf&#x27; },
+    { title: &#x27;Folder&#x27;, url: &#x27;https://example.com/folder/&#x27; }
+  ],
+  useEmbeds: true
+});
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li><code>notify.webhook</code> (optional env) - Default webhook URL used by <code>sendLinks</code> if <code>opts.webhook</code> is not provided.</li>
+<li><code>sendLinks(opts.webhook)</code> - Overrides the env webhook for this call.</li>
+</ul>
+<h3><code>sendLinks(opts)</code></h3>
+<p>Options:</p>
+<ul>
+<li><code>webhook</code> - Discord webhook URL.</li>
+<li><code>header</code> - Text shown before the list of links.</li>
+<li><code>links</code> - Array of <code>{ title, url }</code> objects.</li>
+<li><code>folderUrl</code> - Optional folder link to include.</li>
+<li><code>folderTitle</code> - Label for the folder link (defaults to &quot;Folder&quot;).</li>
+<li><code>max</code> - Maximum number of items to include (default 20).</li>
+<li><code>useEmbeds</code> - When true, send embeds (up to 10).</li>
+<li><code>maskLinks</code> - When true, format links as markdown titles.</li>
+<li><code>pairWithFolder</code> - When true, pairs each item with the folder link.</li>
+</ul>
+<p>Returns <code>{ ok, sent }</code>. Throws if no webhook is available.</p>
+<h3>Examples</h3>
+<pre class="code"><code>
+const notify = require(&#x27;notify@latest&#x27;);
+
+await notify.sendLinks({
+  webhook: env.notify.webhook,
+  header: &#x27;New items:&#x27;,
+  folderTitle: &#x27;Uploads&#x27;,
+  links: [
+    { title: &#x27;Invoice 001&#x27;, url: &#x27;https://example.com/invoices/001.pdf&#x27; },
+    { title: &#x27;Invoice 002&#x27;, url: &#x27;https://example.com/invoices/002.pdf&#x27; }
+  ],
+  maskLinks: true
+});
+</code></pre>
+      </div>
+      
+    </main>
+  </body>
+</html>
