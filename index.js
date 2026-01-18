@@ -2,7 +2,7 @@
 // Minimal Discord notification helper for invoice uploads.
 
 (function () {
-  const log = require('log@1.0.0').create('notify');
+  const log = require('log@latest').create('notify');
   function folderFromUrl(u) {
     if (!u || typeof u !== 'string') return '';
     var noFrag = u.split('#')[0];
@@ -30,7 +30,7 @@
     if (!webhook) throw new Error('notify: missing webhook');
 
     var discord;
-    try { discord = require('discord@1.0.0'); } catch (e) {
+    try { discord = require('discord@latest'); } catch (e) {
       log.error('missing discord module');
       throw new Error('notify: discord module unavailable');
     }

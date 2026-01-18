@@ -59,12 +59,12 @@
   <body>
     <main>
       <h1>module/notify - V8 module</h1>
-      <p class="intro">Notify keeps shared updates simple by turning a list of links into a clean Discord message. It is designed for everyday handoffs: new files, fresh reports, or anything that deserves a quick, readable alert.</p>
+      <p class="intro">Notify makes quick, readable updates easy by turning a list of links into a Discord message. It is a lightweight helper for handoffs, drops, and daily updates when you just want the links to look clean.</p>
       <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
         <h1>module/notify - V8 module</h1>
-<p>Notify keeps shared updates simple by turning a list of links into a clean Discord message. It is designed for everyday handoffs: new files, fresh reports, or anything that deserves a quick, readable alert.</p>
+<p>Notify makes quick, readable updates easy by turning a list of links into a Discord message. It is a lightweight helper for handoffs, drops, and daily updates when you just want the links to look clean.</p>
 <p>Learn more at https://instago.ai.</p>
 <h2>Technical reference</h2>
 <h3>Exports</h3>
@@ -76,6 +76,7 @@
 const notify = require(&#x27;notify@latest&#x27;);
 
 await notify.sendLinks({
+  webhook: &#x27;https://discord.com/api/webhooks/...&#x27;,
   header: &#x27;New files:&#x27;,
   links: [
     { title: &#x27;Report&#x27;, url: &#x27;https://example.com/report.pdf&#x27; },
@@ -86,40 +87,48 @@ await notify.sendLinks({
 </code></pre>
 <h3>Configuration</h3>
 <ul>
-<li><code>notify.webhook</code> (optional env) - Default webhook URL used by <code>sendLinks</code> if <code>opts.webhook</code> is not provided.</li>
-<li><code>sendLinks(opts.webhook)</code> - Overrides the env webhook for this call.</li>
+<li><code>notify.webhook</code> (optional env) - Default webhook URL used when <code>opts.webhook</code> is not provided.</li>
 </ul>
 <h3><code>sendLinks(opts)</code></h3>
 <p>Options:</p>
 <ul>
-<li><code>webhook</code> - Discord webhook URL.</li>
-<li><code>header</code> - Text shown before the list of links.</li>
+<li><code>webhook</code> - Discord webhook URL (overrides <code>notify.webhook</code>).</li>
+<li><code>header</code> - Text shown before the list of links (default: <code>New items:</code>).</li>
 <li><code>links</code> - Array of <code>{ title, url }</code> objects.</li>
-<li><code>folderUrl</code> - Optional folder link to include.</li>
-<li><code>folderTitle</code> - Label for the folder link (defaults to &quot;Folder&quot;).</li>
-<li><code>max</code> - Maximum number of items to include (default 20).</li>
-<li><code>useEmbeds</code> - When true, send embeds (up to 10).</li>
+<li><code>folderUrl</code> - Optional folder link to include. If omitted, it may be derived from the first link.</li>
+<li><code>folderTitle</code> - Label for the folder link (default: <code>Folder</code>).</li>
+<li><code>max</code> - Maximum number of items to include (default: 20).</li>
+<li><code>useEmbeds</code> - When true, send embeds (capped at 10).</li>
 <li><code>maskLinks</code> - When true, format links as markdown titles.</li>
 <li><code>pairWithFolder</code> - When true, pairs each item with the folder link.</li>
 </ul>
-<p>Returns <code>{ ok, sent }</code>. Throws if no webhook is available.</p>
+<p>Returns <code>{ ok, sent }</code>. Returns <code>{ ok: true, sent: false }</code> when no links are sent. Throws if no webhook is available.</p>
 <h3>Examples</h3>
 <pre class="code"><code>
 const notify = require(&#x27;notify@latest&#x27;);
 
 await notify.sendLinks({
-  webhook: env.notify.webhook,
-  header: &#x27;New items:&#x27;,
+  header: &#x27;Invoice uploads:&#x27;,
   folderTitle: &#x27;Uploads&#x27;,
+  folderUrl: &#x27;https://example.com/invoices/&#x27;,
   links: [
     { title: &#x27;Invoice 001&#x27;, url: &#x27;https://example.com/invoices/001.pdf&#x27; },
     { title: &#x27;Invoice 002&#x27;, url: &#x27;https://example.com/invoices/002.pdf&#x27; }
   ],
-  maskLinks: true
+  maskLinks: true,
+  pairWithFolder: true
 });
 </code></pre>
       </div>
-      
+      <div class="section">
+  <h2>Changelog</h2>
+  <h2>v1.0.1 - Notify stability refresh</h2>
+<p>The notify module release keeps version metadata aligned with the verified changes and reinforces predictable delivery for downstream consumers.</p>
+<h3>Changed</h3>
+<ul>
+<li>Bumped the package version to 1.0.1 after confirming there were no tracked code changes since the last release.</li>
+</ul>
+</div>
     </main>
   </body>
 </html>
